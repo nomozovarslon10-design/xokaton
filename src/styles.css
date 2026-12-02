@@ -1,0 +1,271 @@
+@import url("https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap");
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *, [data-theme="dark"], [data-theme="dark"] *));
+
+:root {
+  --background: #f3f7f2;
+  --foreground: #14261c;
+  --card: rgba(255, 255, 255, 0.72);
+  --card-foreground: #14261c;
+  --popover: rgba(255, 255, 255, 0.88);
+  --popover-foreground: #14261c;
+  --primary: #1f6b47;
+  --primary-foreground: #ffffff;
+  --secondary: rgba(232, 241, 232, 0.78);
+  --secondary-foreground: #1d3c2b;
+  --muted: rgba(226, 235, 226, 0.62);
+  --muted-foreground: #586a5e;
+  --accent: rgba(188, 224, 126, 0.36);
+  --accent-foreground: #173422;
+  --destructive: #c94635;
+  --destructive-foreground: #ffffff;
+  --border: rgba(25, 58, 39, 0.11);
+  --input: rgba(25, 58, 39, 0.14);
+  --ring: #297a52;
+  --radius: 1rem;
+
+  --glass-bg: rgba(255, 255, 255, 0.64);
+  --glass-bg-strong: rgba(255, 255, 255, 0.84);
+  --glass-bg-subtle: rgba(255, 255, 255, 0.44);
+  --glass-border: rgba(255, 255, 255, 0.78);
+  --glass-border-subtle: rgba(23, 58, 41, 0.09);
+  --glass-shadow:
+    0 14px 38px -10px rgba(17, 43, 29, 0.09),
+    0 2px 8px -2px rgba(17, 43, 29, 0.05),
+    inset 0 1px 0 rgba(255, 255, 255, 0.92);
+  --glass-shadow-hover:
+    0 22px 48px -12px rgba(17, 43, 29, 0.14),
+    0 4px 12px -2px rgba(17, 43, 29, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.96);
+  --glass-specular: linear-gradient(135deg, rgba(255, 255, 255, 0.65) 0%, rgba(255, 255, 255, 0.12) 48%, rgba(255, 255, 255, 0.02) 100%);
+}
+
+:root[data-theme="dark"],
+.dark {
+  --background: #08120e;
+  --foreground: #e6f2ea;
+  --card: rgba(15, 31, 24, 0.68);
+  --card-foreground: #e6f2ea;
+  --popover: rgba(14, 29, 22, 0.9);
+  --popover-foreground: #e6f2ea;
+  --primary: #1f7d50;
+  --primary-foreground: #ffffff;
+  --secondary: rgba(27, 51, 39, 0.72);
+  --secondary-foreground: #d8ebe0;
+  --muted: rgba(24, 45, 35, 0.66);
+  --muted-foreground: #95ae9e;
+  --accent: rgba(143, 211, 108, 0.18);
+  --accent-foreground: #d7f2c8;
+  --destructive: #ef6151;
+  --destructive-foreground: #ffffff;
+  --border: rgba(164, 224, 189, 0.13);
+  --input: rgba(164, 224, 189, 0.17);
+  --ring: #38b477;
+
+  --glass-bg: rgba(14, 29, 22, 0.64);
+  --glass-bg-strong: rgba(17, 36, 27, 0.84);
+  --glass-bg-subtle: rgba(13, 26, 20, 0.45);
+  --glass-border: rgba(182, 236, 203, 0.14);
+  --glass-border-subtle: rgba(182, 236, 203, 0.08);
+  --glass-shadow:
+    0 18px 46px -10px rgba(0, 0, 0, 0.56),
+    0 2px 10px -2px rgba(0, 0, 0, 0.36),
+    inset 0 1px 0 rgba(255, 255, 255, 0.09);
+  --glass-shadow-hover:
+    0 24px 56px -12px rgba(0, 0, 0, 0.68),
+    0 4px 14px -2px rgba(0, 0, 0, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  --glass-specular: linear-gradient(135deg, rgba(255, 255, 255, 0.11) 0%, rgba(255, 255, 255, 0.02) 48%, rgba(255, 255, 255, 0) 100%);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --font-sans: "Plus Jakarta Sans", "Manrope", "Segoe UI", sans-serif;
+  --font-display: "Manrope", "Plus Jakarta Sans", sans-serif;
+  --font-serif: "Instrument Serif", Georgia, serif;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    min-width: 320px;
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased selection:bg-emerald-500/20 selection:text-emerald-900 dark:selection:text-emerald-100;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+}
+
+/* LiquidGlass refractive surfaces */
+.liquid-glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(22px) saturate(165%);
+  -webkit-backdrop-filter: blur(22px) saturate(165%);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  position: relative;
+}
+
+.liquid-glass::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--glass-specular);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.liquid-glass > * {
+  position: relative;
+  z-index: 1;
+}
+
+.liquid-glass-strong {
+  background: var(--glass-bg-strong);
+  backdrop-filter: blur(28px) saturate(180%);
+  -webkit-backdrop-filter: blur(28px) saturate(180%);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+}
+
+.liquid-glass-subtle {
+  background: var(--glass-bg-subtle);
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  border: 1px solid var(--glass-border-subtle);
+}
+
+.liquid-glass-hover {
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.28s ease;
+}
+
+.liquid-glass-hover:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--glass-shadow-hover);
+}
+
+/* Ambient botanical mesh background */
+.ambient-canvas {
+  background-color: var(--background);
+  background-image:
+    radial-gradient(ellipse 68% 54% at 12% 8%, rgba(76, 175, 118, 0.16), transparent 62%),
+    radial-gradient(ellipse 56% 48% at 88% 12%, rgba(200, 223, 126, 0.24), transparent 58%),
+    radial-gradient(ellipse 62% 50% at 78% 85%, rgba(92, 158, 198, 0.14), transparent 62%),
+    radial-gradient(ellipse 50% 42% at 15% 88%, rgba(46, 122, 82, 0.10), transparent 60%);
+}
+
+:root[data-theme="dark"] .ambient-canvas,
+.dark .ambient-canvas {
+  background-color: #08120e;
+  background-image:
+    radial-gradient(ellipse 64% 52% at 14% 10%, rgba(36, 134, 88, 0.24), transparent 60%),
+    radial-gradient(ellipse 52% 46% at 86% 14%, rgba(128, 184, 84, 0.13), transparent 58%),
+    radial-gradient(ellipse 58% 48% at 80% 88%, rgba(48, 125, 165, 0.16), transparent 60%),
+    radial-gradient(ellipse 46% 40% at 12% 86%, rgba(18, 86, 56, 0.20), transparent 58%);
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(14px, -18px, 0) scale(1.04);
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 12s ease-in-out infinite;
+}
+
+/* Leaflet custom pin and glass map frame */
+.leaflet-shell {
+  position: relative;
+  border-radius: 1rem;
+  overflow: hidden;
+  border: 1px solid var(--glass-border-subtle);
+}
+
+.leaflet-map {
+  height: 100%;
+  width: 100%;
+  z-index: 1;
+}
+
+.leaflet-shell.pick-mode .leaflet-container {
+  cursor: crosshair;
+}
+
+.field-pin {
+  background: transparent;
+  border: 0;
+}
+
+.field-pin-dot {
+  display: block;
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background: #23744d;
+  border: 3px solid #ffffff;
+  box-shadow: 0 3px 10px rgba(17, 45, 29, 0.35);
+}
+
+:root[data-theme="dark"] .leaflet-tile-pane {
+  filter: brightness(0.86) contrast(1.06) saturate(0.88);
+}
+
+.leaflet-popup-content-wrapper {
+  background: var(--glass-bg-strong) !important;
+  color: var(--foreground) !important;
+  backdrop-filter: blur(18px);
+  border: 1px solid var(--glass-border);
+  border-radius: 0.85rem !important;
+  box-shadow: var(--glass-shadow) !important;
+}
+
+.leaflet-popup-tip {
+  background: var(--glass-bg-strong) !important;
+}
+
+/* Custom slim scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(96, 120, 105, 0.26);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(96, 120, 105, 0.44);
+}
